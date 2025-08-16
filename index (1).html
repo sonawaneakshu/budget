@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap By SKILLHUB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-8 offset-sm-2">
+                <div class="card">
+                    <div class="card-header">Budget Planner</div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-floating mb-3">
+                                    <input value="project 1" type="text" class="form-control" id="title"
+                                        placeholder="enter title">
+                                    <label for="title">Enter Title</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating mb-3">
+                                    <input value="25000" type="number" class="form-control" id="amount"
+                                        placeholder="enter amount">
+                                    <label for="amount">Enter Amount</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating mb-3">
+                                    <select value="income" class="form-select" id="type">
+                                        <option>Choose Type</option>
+                                        <option selected value="income">income</option>
+                                        <option value="expense">expense</option>
+                                    </select>
+                                    <label for="type">Enter Type</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-floating mb-3">
+                                    <select value="salary" class="form-select" id="category">
+                                        <option>Choose category</option>
+                                        <option value="food">food</option>
+                                        <option value="transport">transport</option>
+                                        <option value="rent">rent</option>
+                                        <hr>
+                                        <option selected value="salary">salary</option>
+                                        <option value="investment">investment</option>
+                                    </select>
+                                    <label for="category">Enter category</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating mb-3">
+                                    <textarea id="note" class="form-control"
+                                        placeholder="Enter Note"> Google job salary </textarea>
+                                    <label for="note">Enter note</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="handleAdd()" type="button" class="btn btn-primary w-100 btn-lg">Add</button>
+                    </div>
+                </div>
+
+                <!-- stat start -->
+                <div class="card my-4">
+                    <div class="card-body">
+                        <!-- progress start -->
+                        <div class="progress my-3" style="height: 50px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 83%;"
+                                id="transport">
+                                Transport 83%
+                            </div>
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+                                style="width: 7%;" id="rent">Rent
+                                7%
+                            </div>
+                            <div class="progress-bar progress-bar-striped progress-bar-animated  bg-success"
+                                style="width: 10%;" id="food">Food
+                                10%
+                            </div>
+                        </div>
+                        <!-- progress end -->
+
+                        <!-- card start -->
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6>Income</h6>
+                                        <h2 class="text-success" id="income">25000</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6>Expense</h6>
+                                        <h2 class="text-danger" id="expense">600</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6>Balance</h6>
+                                        <h2 class="text-success" id="balance">24400</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- card end -->
+
+                        <!-- filter start -->
+                        <div class="d-flex gap-3 my-3">
+                            <div class="form-check form-switch">
+                                <input onchange="handleFilter('income')" name="filter" class="form-check-input"
+                                    type="radio" id="credit">
+                                <label class="form-check-label" for="credit">Income</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input onchange="handleFilter('expense')" name="filter" class="form-check-input"
+                                    type="radio" id="debit">
+                                <label class="form-check-label" for="debit">Expense</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input checked onchange="handleFilter()" name="filter" class="form-check-input"
+                                    type="radio" id="all">
+                                <label class="form-check-label" for="all">All</label>
+                            </div>
+                            <select class="form-select" onchange="handleFilter(null,event )">
+                                <option value="">Choose category / Cancel</option>
+                                <option value="food">food</option>
+                                <option value="transport">transport</option>
+                                <option value="rent">rent</option>
+                                <hr>
+                                <option value="salary">salary</option>
+                                <option value="investment">investment</option>
+                            </select>
+                        </div>
+                        <!-- filter end -->
+                    </div>
+                </div>
+                <!-- stat end -->
+
+                <table class="table table-dark table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="root">
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const title = document.getElementById("title")
+        const amount = document.getElementById("amount")
+        const type = document.getElementById("type")
+        const category = document.getElementById("category")
+        const note = document.getElementById("note")
+
+        const income = document.getElementById("income")
+        const expense = document.getElementById("expense")
+        const balance = document.getElementById("balance")
+
+        const transport = document.getElementById("transport")
+        const rent = document.getElementById("rent")
+        const food = document.getElementById("food")
+
+        const ACCOUNTS = JSON.parse(localStorage.getItem("budget")) || []
+
+        const handleAdd = () => {
+            ACCOUNTS.splice(0, 0, {
+                title: title.value,
+                amount: +amount.value,
+                type: type.value,
+                category: category.value,
+                note: note.value
+            })
+
+            localStorage.setItem("budget", JSON.stringify(ACCOUNTS))
+
+            // reset 
+            for (const item of [title, amount, type, category, note]) {
+                item.value = ""
+            }
+            display()
+        }
+
+        const display = (arg, cat) => {
+            let str = ``, i = 1
+            const filteredData = ACCOUNTS
+                .filter(item => arg ? item.type === arg : item)
+                .filter(item => cat ? item.category === cat : item)
+            for (const item of filteredData) {
+                str += `<tr class="${item.type === "expense" && 'table-danger'}">
+                            <td>${i}</td>
+                            <td>${item.title}</td>
+                            <td class="${item.type === "income" && 'table-success'}">${item.amount}</td>
+                            <td>${item.type}</td>
+                            <td>${item.category}</td>
+                            <td>${item.note}</td>
+                        </tr>`
+                i++
+            }
+            document.getElementById("root").innerHTML = str
+
+            const totalIncome = ACCOUNTS
+                .filter(item => item.type === "income")
+                .reduce((sum, item) => sum + item.amount, 0)
+
+            const totalExpense = ACCOUNTS
+                .filter(item => item.type === "expense")
+                .reduce((sum, item) => sum + item.amount, 0)
+
+            const totalBalance = totalIncome - totalExpense
+
+
+            income.innerHTML = totalIncome
+            expense.innerHTML = totalExpense
+            balance.innerHTML = totalBalance
+
+            const totalFoodCost = (ACCOUNTS
+                .filter(item => item.category === "food")
+                .reduce((sum, item) => item.amount + sum, 0) / totalExpense * 100) || 0
+
+
+            const totalRentCost = (ACCOUNTS
+                .filter(item => item.category === "rent")
+                .reduce((sum, item) => item.amount + sum, 0) / totalExpense * 100) || 0
+
+            const totalTransportCost = (ACCOUNTS
+                .filter(item => item.category === "transport")
+                .reduce((sum, item) => item.amount + sum, 0) / totalExpense * 100) || 0
+
+            food.style.width = `${(Number(totalFoodCost).toFixed(2))}%`
+            rent.style.width = `${(Number(totalRentCost).toFixed(2))}%`
+            transport.style.width = `${(Number(totalTransportCost).toFixed(2))}%`
+
+            food.innerHTML = `Food ${(Number(totalFoodCost).toFixed(2))}%`
+            rent.innerHTML = `Rent ${(Number(totalRentCost).toFixed(2))}%`
+            transport.innerHTML = `Transport ${(Number(totalTransportCost).toFixed(2))}%`
+
+        }
+
+        const handleFilter = (arg, e) => {
+            if (e) {
+                display(null, e.target.value)
+            } else {
+                display(arg, null)
+            }
+        }
+
+        display()
+    </script>
+</body>
+
+</html>
